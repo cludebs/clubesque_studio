@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SheetFerry — Documentation &amp; Interactive Table Demo | Clubesque Studio</title>
+  <meta name="description" content="Official user guide, FAQ, and interactive sample HTML tables for testing the SheetFerry browser extension locally." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">CS</span>
+        <span>Clubesque Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a class="active" href="./index.html">SheetFerry Docs</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="../tools/quickquote/index.html">QuickQuote KR</a>
+        <a href="../notion/index.html">Notion Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">SheetFerry v1.0.0 · User Documentation &amp; Test Playground</span>
+      <h1>SheetFerry Documentation &amp; Sample Tables</h1>
+      <p>
+        Extract HTML tables from any webpage into UTF-8 CSV (with Korean Excel BOM support), TSV, Markdown, or native Excel (<code>.xlsx</code>) locally in your browser. Use the sample tables below to test detection, multi-sheet export, and footnote/currency cleanup.
+      </p>
+      <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <a class="btn btn-primary" href="#demo-tables">Jump to Test Tables</a>
+        <a class="btn" href="./privacy.html">Read Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Quick Start (3 Steps)</h2>
+      <ol>
+        <li>Open any webpage containing one or more <code>&lt;table&gt;</code> elements (or stay on this page to test).</li>
+        <li>Click the <strong>SheetFerry</strong> icon in your browser toolbar. SheetFerry scans only the active tab on demand and highlights the selected table directly on the page.</li>
+        <li>Choose your export format (<strong>UTF-8 CSV</strong>, <strong>TSV</strong>, <strong>Markdown</strong>, or Pro <strong>Native .xlsx</strong>) and save locally.</li>
+      </ol>
+      <div class="callout">
+        <strong>Permissions Explained:</strong> SheetFerry uses <code>activeTab</code> and <code>scripting</code> only when you click the toolbar icon—never in the background and never across unrelated sites. See the full <a href="./privacy.html">Privacy Policy</a> for details.
+      </div>
+    </section>
+
+    <section class="section-card" id="demo-tables">
+      <h2>Interactive Test Playground (3 Sample Tables)</h2>
+      <p style="color: var(--muted); margin-top: 0;">
+        Open the SheetFerry popup on this page to verify single-table extraction, Korean UTF-8 encoding, smart footnote stripping (e.g., <code>[1]</code>, <code>[2]</code>), and multi-table batch export.
+      </p>
+
+      <h3>Sample Table 1: Quarterly Revenue &amp; Footnote Cleanup Test</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th>Quarter</th>
+              <th class="num">Revenue (USD)</th>
+              <th class="num">YoY Change</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>North America[1]</td>
+              <td>2026 Q1</td>
+              <td class="num">$142,500.00</td>
+              <td class="num">+14.2%</td>
+              <td>Direct digital distribution</td>
+            </tr>
+            <tr>
+              <td>East Asia[2]</td>
+              <td>2026 Q1</td>
+              <td class="num">$98,420.50</td>
+              <td class="num">+22.8%</td>
+              <td>KR/JP localization rollout</td>
+            </tr>
+            <tr>
+              <td>Europe</td>
+              <td>2026 Q1</td>
+              <td class="num">$76,180.00</td>
+              <td class="num">+9.5%</td>
+              <td>EU VAT compliant invoicing</td>
+            </tr>
+            <tr>
+              <td>Total[3]</td>
+              <td>2026 Q1</td>
+              <td class="num">$317,100.50</td>
+              <td class="num">+15.6%</td>
+              <td>Sample test figures (synthetic data)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Sample Table 2: Korean UTF-8 CSV BOM Test (한글 엑셀 깨짐 방지 테스트)</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>상품 코드</th>
+              <th>품목명</th>
+              <th>카테고리</th>
+              <th class="num">단가 (원)</th>
+              <th>상태</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SKU-101</td>
+              <td>미니멀 데스크 매트 (차콜)</td>
+              <td>오피스 용품</td>
+              <td class="num">₩29,000</td>
+              <td>정상 판매</td>
+            </tr>
+            <tr>
+              <td>SKU-102</td>
+              <td>알루미늄 노트북 거치대</td>
+              <td>주변기기</td>
+              <td class="num">₩45,500</td>
+              <td>재고 확인</td>
+            </tr>
+            <tr>
+              <td>SKU-103</td>
+              <td>저소음 기계식 키보드 팜레스트</td>
+              <td>주변기기</td>
+              <td class="num">₩34,000</td>
+              <td>정상 판매</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Sample Table 3: Feature Matrix (Markdown &amp; TSV Copy Test)</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Encoding / Output</th>
+              <th>Best For</th>
+              <th>Local Processing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CSV</td>
+              <td>UTF-8 with BOM</td>
+              <td>Microsoft Excel (Korean/Unicode safe)</td>
+              <td>100% Local</td>
+            </tr>
+            <tr>
+              <td>TSV</td>
+              <td>Tab-separated text</td>
+              <td>Direct paste into Google Sheets / Notion</td>
+              <td>100% Local</td>
+            </tr>
+            <tr>
+              <td>Markdown</td>
+              <td>GFM pipe table</td>
+              <td>GitHub READMEs, docs, Obsidian</td>
+              <td>100% Local</td>
+            </tr>
+            <tr>
+              <td>Native XLSX</td>
+              <td>Multi-sheet Excel workbook</td>
+              <td>Batch exporting all tables on a page</td>
+              <td>100% Local</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>FAQ &amp; Support</h2>
+      <ul>
+        <li><strong>Does SheetFerry work on pages behind a login?</strong> Yes. Because SheetFerry reads the active tab locally on your computer when you click its icon, it works on internal dashboards and reports without sending data anywhere.</li>
+        <li><strong>Why does Excel show garbled Korean characters on normal CSV files?</strong> Excel on Windows often defaults to legacy ANSI encoding unless a UTF-8 BOM header is included. SheetFerry automatically adds UTF-8 BOM so Korean, Japanese, and accented text open cleanly.</li>
+        <li><strong>How do I report a bug?</strong> Please open an issue at <a href="https://github.com/cludebs/clubesque_studio/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> with the browser version and a description of the table structure.</li>
+      </ul>
+      <p style="font-size: 13px; color: var(--subtle); margin-bottom: 0;">
+        Transparency Note: SheetFerry and this documentation were developed with AI-assisted coding tools and manually audited and tested before release.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Clubesque Studio</strong> · SheetFerry Documentation</div>
+      <div><a href="./privacy.html">Privacy Policy</a> · <a href="https://github.com/cludebs/clubesque_studio/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></div>
+    </div>
+  </footer>
+</body>
+</html>

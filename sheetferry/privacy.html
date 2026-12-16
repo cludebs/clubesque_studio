@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SheetFerry Privacy Policy | Clubesque Studio</title>
+  <meta name="description" content="Official Privacy Policy for the SheetFerry browser extension by Clubesque Studio." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">CS</span>
+        <span>Clubesque Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="./index.html">SheetFerry Docs</a>
+        <a class="active" href="./privacy.html">Privacy Policy</a>
+        <a href="../tools/quickquote/index.html">QuickQuote KR</a>
+        <a href="../notion/index.html">Notion Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Effective Date: December 15, 2026</span>
+      <h1>SheetFerry Privacy Policy</h1>
+      <p>
+        SheetFerry is designed with a strict local-first architecture. We do not collect, store, sell, or transmit your webpage content or extracted table data.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <h2>1. Data Processing (100% Local)</h2>
+      <p>
+        When you click the SheetFerry toolbar icon, the extension inspects <code>&lt;table&gt;</code> elements in the currently active browser tab solely to preview and export them to CSV, TSV, Markdown, or Excel (<code>.xlsx</code>). All parsing, cleaning, and file generation occur locally inside your browser. No table contents, URLs, or browsing history are ever sent to Clubesque Studio or any third party.
+      </p>
+
+      <h2>2. Browser Permissions Used</h2>
+      <ul>
+        <li><code>activeTab</code> and <code>scripting</code>: Used strictly when you click the extension icon to detect and highlight HTML tables on the active tab. SheetFerry does not run background scripts across webpages and does not request broad host permissions (<code>&lt;all_urls&gt;</code>).</li>
+        <li><code>storage</code>: Used only to save your local export preferences and optional Pro license activation status in <code>chrome.storage.local</code> on your device.</li>
+        <li><code>https://api.gumroad.com/*</code>: Used solely if and when you manually enter a license key to verify Pro activation through Gumroad's official License Verification API.</li>
+      </ul>
+
+      <h2>3. Optional License Verification</h2>
+      <p>
+        Using the free features of SheetFerry requires no account, no login, and zero network requests. If you choose to activate an optional Pro license key, SheetFerry sends only the license key and product identifier to Gumroad's license API (<code>api.gumroad.com</code>) to confirm validity. No webpage or table data is included in that request.
+      </p>
+
+      <h2>4. Analytics, Tracking &amp; Third-Party Sharing</h2>
+      <p>
+        SheetFerry contains <strong>no analytics SDKs, no telemetry, no advertising trackers, and no remote code execution</strong>. We do not collect personal information and do not sell or transfer user data to third parties.
+      </p>
+
+      <h2>5. Transparency &amp; Contact</h2>
+      <p>
+        SheetFerry was built with AI-assisted development tools and manually reviewed and tested prior to publication. If you have questions about this Privacy Policy, please open an issue on our public repository: <a href="https://github.com/cludebs/clubesque_studio/issues" target="_blank" rel="noopener noreferrer">github.com/cludebs/clubesque_studio/issues</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Clubesque Studio</strong> · SheetFerry Privacy Policy</div>
+      <div><a href="./index.html">Back to SheetFerry Documentation</a></div>
+    </div>
+  </footer>
+</body>
+</html>

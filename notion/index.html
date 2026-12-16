@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notion Systems Documentation &amp; Formula Reference | Clubesque Studio</title>
+  <meta name="description" content="Setup guides and copy-ready Notion Formula 2.0 reference for Clubesque Studio Notion templates." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">CS</span>
+        <span>Clubesque Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../sheetferry/index.html">SheetFerry Docs</a>
+        <a href="../sheetferry/privacy.html">Privacy Policy</a>
+        <a href="../tools/quickquote/index.html">QuickQuote KR</a>
+        <a class="active" href="./index.html">Notion Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Notion Formula 2.0 · Open Setup Guides</span>
+      <h1>Clubesque Notion Systems — Documentation</h1>
+      <p>
+        2-minute onboarding instructions, database schemas, and verified Notion Formula 2.0 snippets for Clubesque Studio templates. Designed for solo professionals and freelancers who prefer clarity over clutter.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <h2>1. 2-Minute Freelance Project &amp; Invoice Tracker (Lite)</h2>
+      <p>
+        A single-database Notion system built to track active client projects, invoice due dates, overdue alerts, and effective hourly rates in one view.
+      </p>
+
+      <div class="formula-header">
+        <h3>Formula A: Balance Due</h3>
+        <button class="copy-btn" type="button" data-copy="f-balance">Copy Formula</button>
+      </div>
+      <pre id="f-balance">max(0, prop("Invoice Amount") - prop("Amount Paid"))</pre>
+
+      <div class="formula-header">
+        <h3>Formula B: Payment Health Badge</h3>
+        <button class="copy-btn" type="button" data-copy="f-health">Copy Formula</button>
+      </div>
+      <pre id="f-health">ifs(
+  prop("Invoice Status") == "Paid" or prop("Balance Due") &lt;= 0,
+  "Paid".style("b", "green", "green_background"),
+  empty(prop("Due Date")),
+  "No Due Date".style("gray"),
+  dateBetween(now(), prop("Due Date"), "days") &gt; 0,
+  ("Overdue +" + format(dateBetween(now(), prop("Due Date"), "days")) + "d").style("b", "red", "red_background"),
+  dateBetween(prop("Due Date"), now(), "days") &lt;= 7,
+  ("Due in " + format(dateBetween(prop("Due Date"), now(), "days")) + "d").style("b", "orange", "orange_background"),
+  "On Track".style("blue", "blue_background")
+)</pre>
+
+      <div class="formula-header">
+        <h3>Formula C: Effective Hourly Rate</h3>
+        <button class="copy-btn" type="button" data-copy="f-rate">Copy Formula</button>
+      </div>
+      <pre id="f-rate">if(
+  prop("Hours Logged") &gt; 0,
+  round((prop("Invoice Amount") / prop("Hours Logged")) * 100) / 100,
+  0
+)</pre>
+    </section>
+
+    <section class="section-card">
+      <h2>2. Solo Business Cashflow, Client &amp; Invoice OS</h2>
+      <p>
+        A 4-database relational workspace connecting <strong>Clients</strong>, <strong>Projects</strong>, <strong>Invoices &amp; AR</strong>, and <strong>Expenses &amp; Tax Reserve</strong> for solo operators.
+      </p>
+
+      <div class="formula-header">
+        <h3>Formula D: Invoice Total (Subtotal + Tax %)</h3>
+        <button class="copy-btn" type="button" data-copy="f-total">Copy Formula</button>
+      </div>
+      <pre id="f-total">round(prop("Subtotal") * (1 + prop("Tax Rate %")) * 100) / 100</pre>
+
+      <div class="formula-header">
+        <h3>Formula E: Estimated Tax Reserve (Configurable Rate)</h3>
+        <button class="copy-btn" type="button" data-copy="f-tax">Copy Formula</button>
+      </div>
+      <pre id="f-tax">round(prop("Amount Paid") * prop("Tax Reserve %") * 100) / 100</pre>
+
+      <div class="callout">
+        <strong>Disclaimer:</strong> Tax reserve and invoice formulas are provided for personal bookkeeping estimates only and do not constitute tax, accounting, or legal advice. Always confirm filing obligations with a qualified professional in your jurisdiction.
+      </div>
+      <p style="font-size: 13px; color: var(--subtle); margin-bottom: 0;">
+        Transparency Note: Template schemas and guides were planned with AI assistance, then manually structured and verified for Notion Formula 2.0 compatibility.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Clubesque Studio</strong> · Notion Documentation</div>
+      <div>Questions or formula bug reports? Open an issue on <a href="https://github.com/cludebs/clubesque_studio/issues" target="_blank" rel="noopener noreferrer">GitHub</a>.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll("button[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        navigator.clipboard.writeText(el.textContent).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
