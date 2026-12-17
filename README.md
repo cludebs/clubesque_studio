@@ -2,7 +2,8 @@
 
 Public documentation, privacy policies, interactive demos, and MIT-licensed browser-only utilities by **Clubesque Studio**.
 
-- **GitHub Pages URL** *(once enabled in Settings → Pages)*: `https://cludebs.github.io/clubesque_studio/`
+- **GitHub Pages URL**: `https://cludebs.github.io/clubesque_studio/`
+- **SheetFerry on Microsoft Edge Add-ons**: [Install SheetFerry v1.0.0](https://microsoftedge.microsoft.com/addons/detail/sheetferry-web-table-to/gkjgmifpgehpdnlhmcfpooahjbpjgcck)
 - **License**: [MIT License](./LICENSE)
 
 ## Included Pages & Tools
